@@ -20,14 +20,14 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#Publisher}
-AppCopyright=© 2026 {#Publisher}. Tüm hakları saklıdır.
+AppCopyright=© 2026 ToksoyT. MIT Lisansı.
 AppComments=Kurumsal e-posta istemcisi
 VersionInfoVersion={#AppVersion}
 VersionInfoCompany={#Publisher}
 VersionInfoDescription={#AppName} Kurulum Sihirbazı
 VersionInfoProductName={#AppName}
 VersionInfoProductVersion={#AppVersion}
-VersionInfoCopyright=© 2026 {#Publisher}
+VersionInfoCopyright=© 2026 ToksoyT
 
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}

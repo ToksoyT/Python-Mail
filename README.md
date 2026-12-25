@@ -288,3 +288,7 @@ Otomatik derlemede `NOPAUSE=1` ortam değişkeni betiğin sonda beklemesini kapa
 - Uzun işler (eşitleme, sunucu yazmaları, ek ayrıştırma) arka plan iş parçacıklarında / ayrı süreçte yapılır;
   arayüz iş parçacığında ağ çağrısı yapmayın.
 - `data/`, `data_demo/`, `dist/`, `build/work/` ve günlükler `.gitignore` ile depo dışındadır.
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) ile sunulan açık kaynak bir yazılımdır.
