@@ -17,10 +17,32 @@ Exchange Server (EWS), Microsoft 365 (Graph) ve IMAP/SMTP hesaplarını destekle
 
 ## Kurulum ve çalıştırma
 
+**Windows** (asıl hedef platform)
+
 ```
 pip install -r requirements.txt
 python main.py
 ```
+
+**Ubuntu / Debian**
+
+```bash
+sudo apt install python3-venv python3-tk
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python main.py
+```
+
+Sonraki açılışlarda `source .venv/bin/activate` ve `python main.py` yeterlidir.
+
+- `externally-managed-environment` hatası: paketler sanal ortam dışında kurulmaya çalışılıyor; önce
+  `source .venv/bin/activate` çalıştırın.
+- `No module named 'tkinter'` hatası: `sudo apt install python3-tk` (pip ile kurulmaz).
+
+> Linux'ta temel kullanım mümkündür ancak uygulama Windows için geliştirilmiştir: bazı simgeler eksik görünür;
+> bildirim sesleri, dosya sürükle-bırak ve eklerin "internetten geldi" işareti çalışmaz. Microsoft 365 oturum
+> bilgisi Linux'ta diske **şifrelenmeden** yazılır; bu nedenle M365 hesaplarının Linux'ta kullanılması önerilmez.
 
 ## İlk açılış: oturum açma
 
