@@ -22,6 +22,7 @@ if DEMO:     # gerçek ayar/önbellek dosyalarına dokunmamak için ayrı veri k
 from app.config import DATA_DIR, DB_FILE, LOG_FILE, AppConfig, account_key, account_login, db_file_for
 from app.database import Database
 from app.demo import seed_demo
+from app.temp_files import cleanup_session, purge_old
 
 
 def _setup_logging():
@@ -110,6 +111,7 @@ def main():
     _setup_logging()
     _enable_dpi_awareness()
     _announce_running()
+    purge_old()
     from app.ui.login import run_login, try_auto_login
     from app.ui.main_window import MainWindow
 
@@ -180,6 +182,7 @@ def main():
         if not app.relogin or DEMO:
             break
         session_pw.pop(account_key(cfg.account), None)
+    cleanup_session()
     from app.parsing import shutdown
     shutdown()
 

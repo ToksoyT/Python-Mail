@@ -148,6 +148,16 @@ class AccountSettings:
 _OLD_COMPANY_DEFAULTS = {"company_name": "Şirketim A.Ş.", "it_support": "BT Destek: destek@sirketim.com.tr"}
 
 
+def _migrate_blocked(c, saved: dict) -> None:
+    """Kayıtlı engel listesine sonradan eklenen türleri bir kez ekler. Sonradan listeden çıkarılan türler geri
+    gelmez; bilerek boşaltılmış liste boş kalır."""
+    if not saved.get("blocked_extensions") or (saved.get("blocked_ext_version") or 0) >= 2:
+        return
+    have = {e.lower() for e in c.blocked_extensions}
+    c.blocked_extensions = c.blocked_extensions + [e for e in _BLOCKED_ADDED_V2 if e not in have]
+    c.blocked_ext_version = 2
+
+
 def _migrate_company(c) -> None:
     for key, old in _OLD_COMPANY_DEFAULTS.items():
         if getattr(c, key) == old:
@@ -159,6 +169,14 @@ def _migrate_company(c) -> None:
     # Arayüzden değiştirilemez; kullanıcı ayar dosyasında kalmış eski adresler geçersiz sayılır
     c.feedback_email = CompanySettings.feedback_email
     c.mailbox_quota_mb = CompanySettings.mailbox_quota_mb
+
+
+# 1.1.1 sonrasında engel listesine eklenen türler: disk kalıpları, eklentiler, kısayollar, kurulum paketleri
+_BLOCKED_ADDED_V2 = (
+    ".iso", ".img", ".vhd", ".vhdx", ".xll", ".wll", ".chm", ".url", ".one", ".onepkg", ".msc", ".msp", ".mst",
+    ".scf", ".sct", ".wsc", ".inf", ".jnlp", ".application", ".appref-ms", ".appinstaller", ".appx", ".msix",
+    ".msixbundle", ".settingcontent-ms", ".search-ms", ".library-ms", ".diagcab",
+)
 
 
 @dataclass
@@ -186,8 +204,9 @@ class CompanySettings:
     max_attachment_mb: int = 20
     blocked_extensions: list = field(default_factory=lambda: [
         ".exe", ".bat", ".cmd", ".com", ".scr", ".pif", ".vbs", ".vbe", ".js", ".jse",
-        ".wsf", ".wsh", ".ps1", ".msi", ".hta", ".jar", ".lnk", ".reg", ".cpl",
+        ".wsf", ".wsh", ".ps1", ".msi", ".hta", ".jar", ".lnk", ".reg", ".cpl", *_BLOCKED_ADDED_V2,
     ])
+    blocked_ext_version: int = 2     # kayıtlı listeye yeni riskli türlerin bir kez eklenmesi için (_migrate_blocked)
     auto_sync_minutes: int = 5
     initial_sync_limit: int = 300
 
@@ -408,6 +427,7 @@ class AppConfig:
                   other_accounts=[_from_dict(AccountSettings, d) for d in data.get("other_accounts", []) or []],
                   account_order=list(data.get("account_order", []) or []))
         _migrate_company(cfg.company)
+        _migrate_blocked(cfg.company, data.get("company") or {})
         for a in [cfg.account, *cfg.other_accounts]:       # eski sürümlerin kaydettiği teknik adlar temizlenir
             a.display_name = clean_display_name(a.display_name)
         for a in [cfg.account, *cfg.other_accounts]:

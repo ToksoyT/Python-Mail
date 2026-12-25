@@ -2,14 +2,15 @@
 from __future__ import annotations
 
 import os
-import tempfile
 import tkinter as tk
 import webbrowser
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+from ..attachments_save import is_blocked, mark_from_internet
 from ..database import text_is_broken
 from ..mail_service import extract_attachments
+from ..temp_files import write_temp
 from ..utils import (display_name, email_of, format_date_long, html_to_text, human_size, is_internal,
                      safe_filename, safe_html_document)
 from .theme import F, P, chip_colors, Avatar, Banner, IconButton, hline, icon
@@ -644,7 +645,7 @@ class ReadingPane(tk.Frame):
 
     # ------------------------------------------------------------------
     def _is_blocked(self, filename: str) -> bool:
-        return Path(filename).suffix.lower() in [e.lower() for e in self.app.cfg.company.blocked_extensions]
+        return is_blocked(filename, self.app.cfg.company.blocked_extensions)
 
     def preview_attachment(self, att):
         """Eki indirmeden okuma bölmesinde gösterir (resim, PDF, metin)."""
@@ -672,10 +673,8 @@ class ReadingPane(tk.Frame):
                                    "Bu dosyaya ihtiyacınız varsa BT biriminize başvurun.", parent=self)
             self.app.db.log("ATTACHMENT_BLOCKED", att["filename"])
             return
-        folder = Path(tempfile.gettempdir()) / "KurumsalPosta"
-        folder.mkdir(exist_ok=True)
-        path = folder / safe_filename(att["filename"])
-        path.write_bytes(att["data"])
+        path = write_temp(att["filename"], att["data"])
+        mark_from_internet(path)
         self.app.db.log("ATTACHMENT_OPEN", att["filename"])
         try:
             os.startfile(str(path))  # type: ignore[attr-defined]
@@ -689,6 +688,7 @@ class ReadingPane(tk.Frame):
         path = filedialog.asksaveasfilename(parent=self, initialfile=safe_filename(att["filename"]), title="Eki Kaydet")
         if path:
             Path(path).write_bytes(att["data"])
+            mark_from_internet(path)
             self.app.db.log("ATTACHMENT_SAVE", f"{att['filename']} -> {path}")
             self.app.set_status(f"Kaydedildi: {path}")
 
@@ -700,8 +700,5 @@ class ReadingPane(tk.Frame):
         if not self.row or not self.row["body_html"]:
             messagebox.showinfo("HTML görünümü", "Bu iletinin HTML sürümü yok.", parent=self)
             return
-        folder = Path(tempfile.gettempdir()) / "KurumsalPosta"
-        folder.mkdir(exist_ok=True)
-        path = folder / f"ileti_{self.row['id']}.html"
-        path.write_text(safe_html_document(self.row["body_html"]), encoding="utf-8")
+        path = write_temp(f"ileti_{self.row['id']}.html", safe_html_document(self.row["body_html"]).encode("utf-8"))
         webbrowser.open(path.as_uri())

@@ -7,7 +7,6 @@ import base64
 import copy
 import io
 import json
-import tempfile
 import time
 import tkinter as tk
 import webbrowser
@@ -538,11 +537,10 @@ class SignatureEditor(_Dialog):
         _t, src = S.sources(self.cur, self.flist.order)
         out = S.render_html(src or S.html_from_text(self.cur.get("text", "")),
                             self._vals(), self.cur.get("images"))
+        from ..temp_files import write_temp
         from ..utils import safe_html_document
-        folder = Path(tempfile.gettempdir()) / "KurumsalPosta"
-        folder.mkdir(exist_ok=True)
-        path = folder / f"imza_{self.cur['id']}.html"
-        path.write_text(safe_html_document(S.preview_document(out, self.cur)), encoding="utf-8")
+        path = write_temp(f"imza_{self.cur['id']}.html",
+                          safe_html_document(S.preview_document(out, self.cur)).encode("utf-8"))
         webbrowser.open(path.as_uri())
 
     # ------------------------------------------------------------------ kaydet

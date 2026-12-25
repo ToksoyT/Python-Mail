@@ -10,6 +10,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from .. import compose_html as CH
+from ..attachments_save import is_blocked
 from ..mail_service import build_message, parse_message
 from ..utils import format_address, html_to_text, human_size, is_internal, is_valid_email, parse_recipients
 from .rich_editor import RichEditor
@@ -553,8 +554,8 @@ class ComposeWindow(tk.Toplevel):
             p = str(p)
             if not os.path.isfile(p):
                 continue
-            ext = Path(p).suffix.lower()
-            if ext in [e.lower() for e in self.cfg.company.blocked_extensions]:
+            if is_blocked(Path(p).name, self.cfg.company.blocked_extensions):
+                ext = Path(p).suffix.lower()
                 messagebox.showwarning("Engellenen dosya türü",
                                        f"'{Path(p).name}' dosya türü ({ext}) şirket politikası gereği eklenemez.",
                                        parent=self)

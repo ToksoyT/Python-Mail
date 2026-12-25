@@ -259,8 +259,14 @@ class ImapBackend(BaseBackend):
                                      timeout=30)
         else:
             imap = imaplib.IMAP4(a.imap_host, int(a.imap_port), timeout=30)
-            if "STARTTLS" in imap.capabilities:
+            try:            # parola asla şifresiz bağlantıdan gönderilmez
+                if "STARTTLS" not in imap.capabilities:
+                    raise MailError("IMAP sunucusu şifreli bağlantı (STARTTLS) desteklemiyor; parola gönderilmedi.\n"
+                                    "Gelişmiş ayarlardan 'SSL' seçeneğini açın (genellikle port 993).")
                 imap.starttls(ssl_context=ssl.create_default_context())
+            except Exception:
+                imap.shutdown()
+                raise
         try:
             imap.login(self.cfg.login_user, self._password() or "")
         except imaplib.IMAP4.error as e:

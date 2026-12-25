@@ -5,6 +5,7 @@ sunucu adı (mail.sirket.com.tr) veya tam EWS adresi elle girilebilir.
 """
 from __future__ import annotations
 
+import functools
 import logging
 import re
 import threading
@@ -25,6 +26,31 @@ try:
                                     TransportError, UnauthorizedError)
     from exchangelib.folders import Messages
     from exchangelib.protocol import BaseProtocol, NoVerifyHTTPAdapter
+
+    class _Credentials(Credentials):
+        """Sertifika doğrulama tercihini hesapla birlikte taşır. Tercih, exchangelib'in bağlantı önbelleği
+        anahtarına da girer (eşitlik / hash tüm alanlara bakar); doğrulamalı ve doğrulamasız oturumlar karışmaz."""
+
+        def __init__(self, username, password, no_verify=False):
+            super().__init__(username, password)
+            self.no_verify = bool(no_verify)
+
+    def _no_verify_session(protocol_cls, prefix, **kwargs):
+        session = protocol_cls.raw_session(prefix, **kwargs)
+        n = protocol_cls.CONNECTIONS_PER_SESSION
+        session.mount(prefix, NoVerifyHTTPAdapter(pool_block=True, pool_connections=n, pool_maxsize=n, max_retries=0))
+        return session
+
+    _protocol_init = BaseProtocol.__init__
+
+    def _init_protocol(self, config):
+        """exchangelib doğrulamayı yalnızca tüm uygulama için kapatabiliyor (HTTP_ADAPTER_CLS); burada yalnızca
+        'Sertifika doğrulamasını atla' seçili hesabın bağlantılarında kapatılır."""
+        _protocol_init(self, config)
+        if getattr(config.credentials, "no_verify", False):
+            self.raw_session = functools.partial(_no_verify_session, type(self))
+
+    BaseProtocol.__init__ = _init_protocol
 
     class _FlagStatus(ExtendedProperty):
         """PidTagFlagStatus (0x1090): 2 = bayraklı, 1 = tamamlandı."""
@@ -127,9 +153,7 @@ class ExchangeBackend(BaseBackend):
         pw = self._password()
         if not pw:
             raise AuthError("Parola girilmedi.")
-        if a.ignore_ssl:
-            BaseProtocol.HTTP_ADAPTER_CLS = NoVerifyHTTPAdapter
-        creds = Credentials(username=(a.username or a.email).strip(), password=pw)
+        creds = _Credentials((a.username or a.email).strip(), pw, no_verify=a.ignore_ssl)
         auth = {"NTLM": NTLM, "Basic": BASIC}.get(a.ews_auth)
         try:
             if a.ews_server:

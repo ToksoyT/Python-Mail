@@ -3,6 +3,18 @@
 Outlook benzeri, Python + Tkinter ile yazılmış kurumsal e-posta istemcisi.
 Exchange Server (EWS), Microsoft 365 (Graph) ve IMAP/SMTP hesaplarını destekler.
 
+## Ekran görüntüleri
+
+![Ana pencere: klasörler, ileti listesi ve okuma bölmesi](docs/images/ana-pencere.png)
+
+| Koyu tema | Ek önizleme ve dış gönderen uyarısı |
+|---|---|
+| ![Koyu tema](docs/images/koyu-tema.png) | ![Ek önizleme](docs/images/ek-onizleme.png) |
+
+![Yeni ileti penceresi](docs/images/yeni-ileti.png)
+
+*Görüntüler demo modundan (`python main.py --demo`) alınmıştır; kişiler ve iletiler örnektir.*
+
 ## Kurulum ve çalıştırma
 
 ```
@@ -74,6 +86,9 @@ Exchange Online'da EWS kullanımdan kaldırıldığı için Microsoft 365 hesapl
 - Sınıflandırma (Genel / Şirket İçi / Gizli / Çok Gizli); gizli iletilerin dışarı gönderiminin engellenmesi
 - Yasal uyarı metni
 - Ek boyut sınırı, tehlikeli uzantı engeli, unutulan ek uyarısı
+- Açılan / kaydedilen ekler Windows'ta "internetten geldi" işareti taşır (Office Korumalı Görünüm, SmartScreen);
+  açılan eklerin geçici kopyaları uygulama kapanınca silinir (değiştirilmiş ya da açık olanlar 3 gün sonra)
+- IMAP parolası yalnızca şifreli bağlantıdan (SSL / STARTTLS) gönderilir; şifresiz SMTP seçilirse uyarılır
 - Denetim kaydı (CSV'ye aktarılabilir)
 
 **Verimlilik**

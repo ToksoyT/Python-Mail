@@ -7,7 +7,7 @@ import re
 import threading
 import tkinter as tk
 from dataclasses import dataclass
-from tkinter import ttk
+from tkinter import messagebox, ttk
 
 from ..backend_base import create_backend
 from ..config import (ACCOUNT_TYPES, APP_NAME, PUBLIC_DOMAINS, AccountSettings, AppConfig, account_key,
@@ -433,6 +433,11 @@ class _LoginForm:
             return
         self._error("")
         kind = self.cfg.account.account_type
+        if kind == "imap" and self.cfg.account.smtp_security == "NONE" and not messagebox.askyesno(
+                "Şifresiz gönderim", "SMTP güvenliği 'NONE' seçili: parolanız ve gönderdiğiniz iletiler ağda "
+                "şifresiz iletilir ve başkalarınca okunabilir.\n\nYine de bağlanılsın mı?",
+                icon="warning", default="no", parent=self):
+            return
         password = self.pw_var.get()
         backend = create_backend(self.cfg, None, lambda: password)
         self._set_busy(True, {"exchange": "Exchange sunucusu aranıyor ve kimlik doğrulanıyor...",

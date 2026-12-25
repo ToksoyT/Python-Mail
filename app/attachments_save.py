@@ -1,9 +1,13 @@
 """Ekleri toplu kaydetme (arka plan iş parçacığında çağrılır; arayüze dokunmaz)."""
 from __future__ import annotations
 
+import logging
+import sys
 from pathlib import Path
 
 from .utils import safe_filename
+
+log = logging.getLogger(__name__)
 
 
 def unique_path(folder: Path, filename: str, taken: set) -> Path:
@@ -20,8 +24,21 @@ def unique_path(folder: Path, filename: str, taken: set) -> Path:
 
 
 def is_blocked(filename: str, blocked_exts) -> bool:
-    ext = Path(filename or "").suffix.lower()
+    """Uzantı, diske yazılacak (temizlenmiş) ada göre denetlenir: 'evil.exe.' diske 'evil.exe' olarak yazılır."""
+    ext = Path(safe_filename(filename or "")).suffix.lower()
     return bool(ext) and ext in {e.lower() for e in blocked_exts or ()}
+
+
+def mark_from_internet(path) -> None:
+    """Dosyaya Windows'un 'internetten geldi' işaretini (Mark of the Web) koyar; Office Korumalı Görünüm ve
+    SmartScreen buna bakar. NTFS olmayan disklerde (ör. FAT32 USB bellek) işaret konamaz, dosya yine kullanılır."""
+    if sys.platform != "win32":
+        return
+    try:
+        with open(f"{path}:Zone.Identifier", "w", encoding="ascii", newline="") as f:
+            f.write("[ZoneTransfer]\r\nZoneId=3\r\n")
+    except OSError as e:
+        log.warning("İnternet işareti konamadı: %s", e)
 
 
 def save_attachments(atts: list[dict], folder, blocked_exts, taken: set | None = None) -> tuple[list[Path], list[str]]:
@@ -37,6 +54,7 @@ def save_attachments(atts: list[dict], folder, blocked_exts, taken: set | None =
             continue
         target = unique_path(folder, att.get("filename") or "ek.bin", taken)
         target.write_bytes(att.get("data") or b"")
+        mark_from_internet(target)
         saved.append(target)
     return saved, skipped
 
