@@ -1,0 +1,7 @@
+# Arayüz, IMAP/SMTP ve veritabanı Python standart kütüphanesiyle çalışır (tkinter, sqlite3, imaplib, smtplib).
+exchangelib>=5.4      # Exchange Server (EWS) bağlantısı
+msal>=1.28            # Microsoft 365 (Entra ID) oturum açma
+requests>=2.31        # Microsoft Graph çağrıları
+keyring>=24           # Parolayı Windows Kimlik Bilgisi Yöneticisi'nde saklama
+Pillow>=10           # Ek önizleme (resim), imza logosu
+pypdfium2>=4.30      # Ek önizleme (PDF) — isteğe bağlı; yoksa PDF varsayılan uygulamada açılır

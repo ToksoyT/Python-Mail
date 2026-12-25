@@ -1,0 +1,43 @@
+﻿KURUMSAL POSTA
+YAZILIM KULLANIM KOŞULLARI
+
+Lütfen kurulum işlemine devam etmeden önce aşağıdaki koşulları dikkatlice okuyunuz. "Kullanım koşullarını okudum ve kabul ediyorum" seçeneğini işaretleyerek kuruluma devam etmeniz, bu koşulları okuduğunuz, anladığınız ve kabul ettiğiniz anlamına gelir.
+
+1. TARAFLAR VE KAPSAM
+Bu koşullar, "Kurumsal Posta" e-posta istemcisinin ("Yazılım") geliştiricisi ("Geliştirici") ile Yazılımı kuran ve kullanan kurum veya kişi ("Kullanıcı") arasındaki kullanım ilişkisini düzenler. Yazılım; uygulama dosyalarını, simgeleri, belgeleri ve sonraki güncellemeleri kapsar.
+
+2. KULLANIM HAKKI
+2.1. Kullanıcıya, Yazılımı bu koşullar çerçevesinde kullanmak üzere devredilemez ve münhasır olmayan bir kullanım hakkı tanınır.
+2.2. Yazılım, Kullanıcı'nın bilgi işlem politikalarına uygun olarak, Kullanıcı'ya ait veya kullanımı Kullanıcı tarafından onaylanmış cihazlara kurulabilir.
+2.3. Yazılımın tüm fikri ve sınai mülkiyet hakları Geliştirici'ye aittir. Bu koşullar Kullanıcı'ya Yazılım üzerinde mülkiyet hakkı vermez.
+
+3. KISITLAMALAR
+Kullanıcı, Geliştirici'nin yazılı izni olmaksızın:
+a) Yazılımı üçüncü kişilere kopyalayamaz, dağıtamaz, kiralayamaz veya satamaz;
+b) Yazılımı tersine mühendislik, kaynak koda dönüştürme veya benzeri yöntemlerle çözümleyemez, değiştiremez;
+c) Yazılımdaki telif hakkı, marka ve diğer mülkiyet bildirimlerini kaldıramaz;
+d) Yazılımı yürürlükteki mevzuata aykırı amaçlarla kullanamaz.
+
+4. HESAP GÜVENLİĞİ
+4.1. Kullanıcı, e-posta hesabına ait parola ve kimlik bilgilerinin gizliliğinden sorumludur. Parolanızı kimseyle paylaşmayınız.
+4.2. "Beni hatırla" seçeneği kullanıldığında parolanız yalnızca bu bilgisayarda, Windows Kimlik Bilgisi Yöneticisi'nde şifreli olarak saklanır. Ortak kullanılan bilgisayarlarda bu seçeneği kullanmayınız.
+4.3. Şüpheli bir e-posta, ek veya bağlantı ile karşılaştığınızda açmadan önce kurumunuzun bilgi teknolojileri birimine bildiriniz.
+
+5. KİŞİSEL VERİLERİN KORUNMASI
+5.1. Yazılım, e-posta iletilerinizi, kişilerinizi ve ayarlarınızı yalnızca bağlandığınız posta sunucusu ile bu bilgisayar arasında işler. Hızlı çalışma amacıyla iletilerin bir kopyası bu bilgisayarda, kullanıcı profiliniz altında yerel önbellekte tutulur.
+5.2. Yazılım, verilerinizi bağlandığınız posta sunucusu dışında herhangi bir üçüncü tarafa aktarmaz; reklam veya profilleme amacıyla kullanmaz.
+5.3. Kişisel verileriniz, 6698 sayılı Kişisel Verilerin Korunması Kanunu çerçevesinde işlenir. Kurumsal e-posta hesaplarında veri sorumlusu, hesabı sağlayan kurumdur.
+
+6. GÜNCELLEMELER VE DESTEK
+Geliştirici, Yazılımı güncelleyebilir, değiştirebilir veya yeni sürümlerini yayımlayabilir. Kurulum, kullanım ve arızalarla ilgili destek talepleriniz için Yazılım içindeki "Geri bildirim gönder" menüsünü veya kurumunuzun bilgi teknolojileri birimini kullanabilirsiniz.
+
+7. SORUMLULUĞUN SINIRLANDIRILMASI
+Yazılım "olduğu gibi" sunulur. Geliştirici, yürürlükteki mevzuatın izin verdiği ölçüde, Yazılımın kullanımından veya kullanılamamasından doğabilecek dolaylı zararlardan sorumlu tutulamaz. Önemli iletilerinizin sunucuda saklandığından emin olunuz.
+
+8. SONA ERME
+Kullanıcının bu koşullara aykırı davranması hâlinde kullanım hakkı kendiliğinden sona erer. Bu durumda Yazılım ve yerel veriler cihazdan kaldırılmalıdır.
+
+9. UYGULANACAK HUKUK
+Bu koşullar Türkiye Cumhuriyeti kanunlarına tabidir.
+
+© 2026 Kurumsal Posta. Tüm hakları saklıdır.

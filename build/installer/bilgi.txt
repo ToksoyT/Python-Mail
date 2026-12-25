@@ -1,0 +1,26 @@
+﻿KURUMSAL POSTA HAKKINDA
+
+Kurumsal Posta, kurumlar için geliştirilmiş, hızlı ve güvenli bir e-posta istemcisidir. Exchange Server, Microsoft 365 ve IMAP/SMTP hesaplarıyla çalışır.
+
+BAŞLICA ÖZELLİKLER
+  •  Birden fazla e-posta hesabını tek pencerede kullanma
+  •  Şirket adres defteri ve otomatik adres tamamlama
+  •  Biçimli ileti yazma, imzalar, hazır metinler ve Excel'den tablo yapıştırma
+  •  Word, Excel, PowerPoint, PDF ve resim eklerini açmadan önizleme
+  •  Takip bayrakları, hatırlatıcılar ve "Yanıt bekleniyor" uyarıları
+  •  Otomatik yanıtlar (ofis dışında) ve ileti kuralları
+
+SİSTEM GEREKSİNİMLERİ
+  •  Windows 10 veya Windows 11 (64 bit)
+  •  En az 4 GB bellek ve 500 MB boş disk alanı
+  •  Kurumsal posta sunucusuna ağ erişimi (şirket ağı veya VPN)
+
+KURULUMDAN ÖNCE
+  •  Uygulama açıksa kurulum, devam etmeden önce kapatılmasını isteyecektir.
+  •  Önceki bir sürüm yüklüyse üzerine kurabilirsiniz. Hesaplarınız, ayarlarınız ve iletileriniz korunur.
+  •  İlk açılışta e-posta adresiniz ve parolanızla oturum açmanız istenecektir. Microsoft 365 hesapları için gereken bilgileri Bilgi Teknolojileri biriminden alabilirsiniz.
+
+VERİLERİNİZ NEREDE SAKLANIR?
+Ayarlarınız ve ileti önbelleğiniz Windows kullanıcı profilinizde (%LOCALAPPDATA%\Kurumsal Posta) tutulur. İletilerinizin asıl kopyası her zaman şirketin posta sunucusundadır.
+
+Devam etmek için İleri düğmesine tıklayınız.
